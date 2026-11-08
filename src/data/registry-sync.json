@@ -1,5 +1,5 @@
 {
-  "lastCheckedAt": "2026-11-01T03:35:56.770Z",
+  "lastCheckedAt": "2026-11-08T03:40:36.943Z",
   "totalActiveInCatalog": 61,
   "upstream": {
     "hfTransformersJsCount": 50,
@@ -9,103 +9,103 @@
   "topHFModels": [
     {
       "id": "nomic-ai/nomic-embed-text-v1.5",
-      "downloads": 12020993,
+      "downloads": 11869224,
       "likes": 988
     },
     {
       "id": "Xenova/all-MiniLM-L6-v2",
-      "downloads": 4545972,
-      "likes": 178
+      "downloads": 4587304,
+      "likes": 181
     },
     {
       "id": "Snowflake/snowflake-arctic-embed-l-v2.0",
-      "downloads": 2786709,
+      "downloads": 3148666,
       "likes": 268
     },
     {
       "id": "Xenova/bge-base-en-v1.5",
-      "downloads": 2444073,
+      "downloads": 2505961,
       "likes": 28
     },
     {
       "id": "mixedbread-ai/mxbai-embed-large-v1",
-      "downloads": 2244370,
+      "downloads": 2309275,
       "likes": 847
     },
     {
       "id": "Alibaba-NLP/gte-large-en-v1.5",
-      "downloads": 2055390,
+      "downloads": 2024682,
       "likes": 254
     },
     {
       "id": "jinaai/jina-reranker-v2-base-multilingual",
-      "downloads": 1761549,
+      "downloads": 1662032,
       "likes": 372
     },
     {
       "id": "Alibaba-NLP/gte-reranker-modernbert-base",
-      "downloads": 1520222,
-      "likes": 111
+      "downloads": 1346601,
+      "likes": 112
     },
     {
       "id": "WhereIsAI/UAE-Large-V1",
-      "downloads": 1258273,
+      "downloads": 1083401,
       "likes": 240
     },
     {
-      "id": "nomic-ai/nomic-embed-text-v1",
-      "downloads": 1002397,
-      "likes": 597
-    },
-    {
-      "id": "HuggingFaceTB/SmolLM2-135M-Instruct",
-      "downloads": 847550,
-      "likes": 467
-    },
-    {
       "id": "Xenova/whisper-tiny.en",
-      "downloads": 821281,
+      "downloads": 887393,
       "likes": 33
     },
     {
+      "id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "downloads": 854313,
+      "likes": 471
+    },
+    {
       "id": "Xenova/bge-small-en-v1.5",
-      "downloads": 739006,
+      "downloads": 834794,
       "likes": 20
     },
     {
+      "id": "nomic-ai/nomic-embed-text-v1",
+      "downloads": 791013,
+      "likes": 598
+    },
+    {
       "id": "onnx-community/Kokoro-82M-v1.0-ONNX",
-      "downloads": 737741,
-      "likes": 282
+      "downloads": 777502,
+      "likes": 287
     },
     {
       "id": "distil-whisper/distil-large-v3",
-      "downloads": 733184,
+      "downloads": 769405,
       "likes": 384
     },
     {
       "id": "Xenova/ms-marco-MiniLM-L-6-v2",
-      "downloads": 712454,
+      "downloads": 725187,
       "likes": 10
     },
     {
       "id": "AdamCodd/vit-base-nsfw-detector",
-      "downloads": 711559,
+      "downloads": 712316,
       "likes": 91
     },
     {
       "id": "mixedbread-ai/mxbai-rerank-xsmall-v1",
-      "downloads": 699713,
+      "downloads": 693054,
       "likes": 59
     },
     {
-      "id": "Snowflake/snowflake-arctic-embed-l",
-      "downloads": 670647,
-      "likes": 114
+      "id": "onnx-community/embeddinggemma-300m-ONNX",
+      "downloads": 597160,
+      "likes": 75
     },
     {
-      "id": "Xenova/whisper-tiny",
-      "downloads": 552554,
-      "likes": 19
+      "id": "onnx-community/embeddinggemma-2-ONNX",
+      "downloads": 568901,
+      "likes": 35
     }
   ],
   "webllmRegistry": [
@@ -251,43 +251,43 @@
     "transformersJs": [
       {
         "id": "Snowflake/snowflake-arctic-embed-l-v2.0",
-        "downloads": 2786709
+        "downloads": 3148666
       },
       {
         "id": "Xenova/bge-base-en-v1.5",
-        "downloads": 2444073
+        "downloads": 2505961
       },
       {
         "id": "Alibaba-NLP/gte-large-en-v1.5",
-        "downloads": 2055390
+        "downloads": 2024682
       },
       {
         "id": "jinaai/jina-reranker-v2-base-multilingual",
-        "downloads": 1761549
+        "downloads": 1662032
       },
       {
         "id": "Alibaba-NLP/gte-reranker-modernbert-base",
-        "downloads": 1520222
+        "downloads": 1346601
       },
       {
         "id": "WhereIsAI/UAE-Large-V1",
-        "downloads": 1258273
+        "downloads": 1083401
       },
       {
         "id": "onnx-community/Kokoro-82M-v1.0-ONNX",
-        "downloads": 737741
+        "downloads": 777502
       },
       {
         "id": "distil-whisper/distil-large-v3",
-        "downloads": 733184
+        "downloads": 769405
       },
       {
         "id": "Xenova/ms-marco-MiniLM-L-6-v2",
-        "downloads": 712454
+        "downloads": 725187
       },
       {
         "id": "AdamCodd/vit-base-nsfw-detector",
-        "downloads": 711559
+        "downloads": 712316
       }
     ],
     "webllm": [
