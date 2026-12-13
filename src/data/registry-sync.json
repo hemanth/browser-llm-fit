@@ -1,114 +1,118 @@
 {
-  "lastCheckedAt": "2026-12-06T05:04:50.970Z",
+  "lastCheckedAt": "2026-12-13T11:00:05.267Z",
   "totalActiveInCatalog": 61,
   "upstream": {
     "hfTransformersJsCount": 50,
     "hfWebgpuCount": 50,
-    "webllmCount": 145
+    "webllmCount": 149
   },
   "topHFModels": [
     {
       "id": "nomic-ai/nomic-embed-text-v1.5",
-      "downloads": 10089629,
-      "likes": 914
+      "downloads": 8841161,
+      "likes": 921
     },
     {
       "id": "Snowflake/snowflake-arctic-embed-l-v2.0",
-      "downloads": 7300283,
-      "likes": 257
+      "downloads": 7271802,
+      "likes": 261
     },
     {
       "id": "Xenova/all-MiniLM-L6-v2",
-      "downloads": 5364856,
-      "likes": 168
-    },
-    {
-      "id": "Xenova/bge-base-en-v1.5",
-      "downloads": 2696766,
-      "likes": 11
+      "downloads": 6187979,
+      "likes": 175
     },
     {
       "id": "Alibaba-NLP/gte-large-en-v1.5",
-      "downloads": 2254387,
-      "likes": 239
+      "downloads": 3102869,
+      "likes": 244
+    },
+    {
+      "id": "Xenova/bge-base-en-v1.5",
+      "downloads": 2728139,
+      "likes": 16
     },
     {
       "id": "mixedbread-ai/mxbai-embed-large-v1",
-      "downloads": 1859595,
-      "likes": 834
-    },
-    {
-      "id": "Xenova/bge-small-en-v1.5",
-      "downloads": 1345298,
-      "likes": 20
+      "downloads": 1819142,
+      "likes": 835
     },
     {
       "id": "Alibaba-NLP/gte-reranker-modernbert-base",
-      "downloads": 1343978,
+      "downloads": 1314073,
       "likes": 103
     },
     {
+      "id": "Xenova/bge-small-en-v1.5",
+      "downloads": 1309391,
+      "likes": 20
+    },
+    {
       "id": "nomic-ai/nomic-embed-text-v1",
-      "downloads": 1183533,
-      "likes": 589
-    },
-    {
-      "id": "onnx-community/Kokoro-82M-v1.0-ONNX",
-      "downloads": 1020472,
-      "likes": 298
-    },
-    {
-      "id": "WhereIsAI/UAE-Large-V1",
-      "downloads": 896237,
-      "likes": 238
+      "downloads": 1175113,
+      "likes": 590
     },
     {
       "id": "HuggingFaceTB/SmolLM2-135M-Instruct",
-      "downloads": 829160,
-      "likes": 475
+      "downloads": 1062510,
+      "likes": 480
     },
     {
-      "id": "Xenova/whisper-tiny.en",
-      "downloads": 818849,
-      "likes": 28
+      "id": "onnx-community/Kokoro-82M-v1.0-ONNX",
+      "downloads": 1043847,
+      "likes": 305
+    },
+    {
+      "id": "WhereIsAI/UAE-Large-V1",
+      "downloads": 973396,
+      "likes": 238
     },
     {
       "id": "onnx-community/embeddinggemma-300m-ONNX",
-      "downloads": 799639,
+      "downloads": 918565,
       "likes": 75
     },
     {
       "id": "Xenova/multilingual-e5-small",
-      "downloads": 699484,
-      "likes": 24
+      "downloads": 754142,
+      "likes": 25
     },
     {
       "id": "AdamCodd/vit-base-nsfw-detector",
-      "downloads": 667578,
+      "downloads": 710327,
       "likes": 84
     },
     {
+      "id": "jinaai/jina-reranker-v2-base-multilingual",
+      "downloads": 693598,
+      "likes": 359
+    },
+    {
       "id": "Alibaba-NLP/gte-base-en-v1.5",
-      "downloads": 629965,
+      "downloads": 627632,
       "likes": 71
     },
     {
-      "id": "mixedbread-ai/deepset-mxbai-embed-de-large-v1",
-      "downloads": 613755,
-      "likes": 62
-    },
-    {
-      "id": "Xenova/ms-marco-MiniLM-L-6-v2",
-      "downloads": 608524,
-      "likes": 10
+      "id": "Xenova/whisper-tiny.en",
+      "downloads": 569135,
+      "likes": 29
     },
     {
       "id": "distil-whisper/distil-large-v3",
-      "downloads": 541916,
-      "likes": 389
+      "downloads": 530374,
+      "likes": 390
+    },
+    {
+      "id": "mixedbread-ai/deepset-mxbai-embed-de-large-v1",
+      "downloads": 528578,
+      "likes": 62
     }
   ],
   "webllmRegistry": [
+    "LFM3-1.7B-q4f16_1-MLC",
+    "LFM3-1.7B-q4f32_1-MLC",
+    "LFM3-1.7B-q8f16_1-MLC",
+    "LFM3-1.7B-q8f32_1-MLC",
     "Llama-3.2-1B-Instruct-q4f32_1-MLC",
     "Llama-3.2-1B-Instruct-q4f16_1-MLC",
     "Llama-3.2-1B-Instruct-q0f32-MLC",
@@ -259,56 +263,56 @@
     "transformersJs": [
       {
         "id": "Snowflake/snowflake-arctic-embed-l-v2.0",
-        "downloads": 7300283
-      },
-      {
-        "id": "Xenova/bge-base-en-v1.5",
-        "downloads": 2696766
+        "downloads": 7271802
       },
       {
         "id": "Alibaba-NLP/gte-large-en-v1.5",
-        "downloads": 2254387
+        "downloads": 3102869
+      },
+      {
+        "id": "Xenova/bge-base-en-v1.5",
+        "downloads": 2728139
       },
       {
         "id": "Alibaba-NLP/gte-reranker-modernbert-base",
-        "downloads": 1343978
+        "downloads": 1314073
       },
       {
         "id": "onnx-community/Kokoro-82M-v1.0-ONNX",
-        "downloads": 1020472
+        "downloads": 1043847
       },
       {
         "id": "WhereIsAI/UAE-Large-V1",
-        "downloads": 896237
+        "downloads": 973396
       },
       {
         "id": "onnx-community/embeddinggemma-300m-ONNX",
-        "downloads": 799639
+        "downloads": 918565
       },
       {
         "id": "AdamCodd/vit-base-nsfw-detector",
-        "downloads": 667578
+        "downloads": 710327
+      },
+      {
+        "id": "jinaai/jina-reranker-v2-base-multilingual",
+        "downloads": 693598
       },
       {
         "id": "Alibaba-NLP/gte-base-en-v1.5",
-        "downloads": 629965
-      },
-      {
-        "id": "mixedbread-ai/deepset-mxbai-embed-de-large-v1",
-        "downloads": 613755
+        "downloads": 627632
       }
     ],
     "webllm": [
+      "LFM3-1.7B-q4f16_1-MLC",
+      "LFM3-1.7B-q4f32_1-MLC",
+      "LFM3-1.7B-q8f16_1-MLC",
+      "LFM3-1.7B-q8f32_1-MLC",
       "Llama-3.2-1B-Instruct-q4f32_1-MLC",
       "Llama-3.2-1B-Instruct-q0f32-MLC",
       "Llama-3.2-1B-Instruct-q0f16-MLC",
       "Llama-3.2-3B-Instruct-q4f32_1-MLC",
       "Llama-3.1-8B-Instruct-q4f32_1-MLC",
-      "DeepSeek-R1-Distill-Qwen-1.5B-q4f32_1-MLC",
-      "DeepSeek-R1-Distill-Qwen-7B-q4f32_1-MLC",
-      "DeepSeek-R1-Distill-Llama-8B-q4f32_1-MLC",
-      "Hermes-2-Theta-Llama-3-8B-q4f16_1-MLC",
-      "Hermes-2-Theta-Llama-3-8B-q4f32_1-MLC"
+      "DeepSeek-R1-Distill-Qwen-1.5B-q4f32_1-MLC"
     ]
   }
 }
