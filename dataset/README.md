@@ -28,7 +28,7 @@ Evergreen machine-readable catalog of **75 AI models** that run directly inside 
 - Live compatibility tool: [h3manth.com/ai/browser-llm-fit](https://h3manth.com/ai/browser-llm-fit/)
 - Source & weekly updater: [github.com/hemanth/browser-llm-fit](https://github.com/hemanth/browser-llm-fit)
 - JSON endpoint: `https://huggingface.co/datasets/gnumanth/browser-llm-models/resolve/main/models.json`
-- Last updated: `2026-12-31T07:27:27.531Z`
+- Last updated: `2026-12-31T07:34:29.253Z`
 
 ## Breakdown by Modality
 
