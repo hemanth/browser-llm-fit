@@ -26,17 +26,22 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Fetch latest in-browser models
-        run: node scripts/update-models.js
-
       - name: Verify build integrity
         run: npm run build
+
+      - name: Export Hugging Face dataset artifacts
+        run: node scripts/export-hf-dataset.mjs
+
+      - name: Sync registry and publish HF dataset
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: node scripts/update-models.js
 
       - name: Commit and push changes
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add src/data/
+          git add src/data/ dataset/
           if git diff --staged --quiet; then
             echo "No model changes detected."
           else

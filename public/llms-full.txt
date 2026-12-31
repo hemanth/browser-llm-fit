@@ -5,6 +5,8 @@
 ## Application Details
 - Live URL: https://h3manth.com/ai/browser-llm-fit/
 - Repository: https://github.com/hemanth/browser-llm-fit
+- Evergreen Dataset: https://huggingface.co/datasets/gnumanth/browser-llm-models
+- Dataset JSON: https://huggingface.co/datasets/gnumanth/browser-llm-models/resolve/main/models.json
 - npm Package: browser-llm-fit
 - Author: Hemanth HM (https://h3manth.com)
 - License: MIT
@@ -43,6 +45,14 @@ The compatibility engine calculates an integer score (0-100) and assigns a tier:
 - **DeepSeek-R1-Distill-Qwen-1.5B**: 1.5B parameters, 1.1 GB download, 4.5 GB RAM. Runtime: WebLLM.
 - **Gemini Nano**: 3.25B parameters, 0 MB download (pre-installed). Runtime: Chrome Built-in AI (`window.ai`).
 - **TinyLlama 1.1B Chat (GGUF)**: 1.1B parameters, 670 MB download, 2.0 GB RAM. Runtime: Wllama (CPU WASM).
+- **LFM2.5 350M / 230M**: 243 MB / 201 MB download, mobile-friendly hybrid conv + attention via Transformers.js v4 (WebGPU + WASM).
+- **Bonsai 1.7B (1-bit)**: 277 MB download (`q1`), Apache-2.0 via Transformers.js v4 WebGPU.
+- **Gemma 4 E2B / E4B IT**: 1.91 GB / 3.4 GB MediaPipe `.task` WebGPU bundles.
+- **Qwen3 0.6B / Qwen3.5 0.8B Text**: 543 MB / 448 MB ONNX via Transformers.js v4.
+- **Granite 4.0 350M**: 334 MB Apache-2.0 nano instruct model via Transformers.js v4.
+- **Cactus Needle 3**: 34 MB WASM specialist for grammar-constrained tool calling & extraction.
+- **TinyASR Zipformer INT4**: 34 MB Rust WASM streaming STT (zero ONNX Runtime).
+- **Ninada 24 kHz TTS**: 22 MB ONNX neural TTS (English & Indic).
 
 ### 2. Audio & Speech
 - **Whisper Tiny**: 39M parameters, 75 MB download, 1.0 GB RAM. Runtime: Transformers.js.

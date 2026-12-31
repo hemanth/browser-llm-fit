@@ -4,6 +4,7 @@ import type { InBrowserModel, ModelModality } from './types/model';
 import { detectHardwareProfile } from './utils/hardwareDetector';
 import { evaluateModelCompatibility } from './utils/compatibilityChecker';
 import { IN_BROWSER_MODELS } from './data/modelsData';
+import { fetchEvergreenModels, HF_DATASET_REPO, HF_DATASET_URL } from './data/evergreenDataset';
 import type { HardwarePreset } from './data/presetsData';
 import { Navbar } from './components/Navbar';
 import { HardwareDashboard } from './components/HardwareDashboard';
@@ -21,6 +22,11 @@ export function App() {
   const [hardware, setHardware] = useState<HardwareProfile | null>(null);
   const [hardwareError, setHardwareError] = useState<string | null>(null);
   const [loadingHardware, setLoadingHardware] = useState<boolean>(true);
+  const [catalogModels, setCatalogModels] = useState<InBrowserModel[]>(IN_BROWSER_MODELS);
+  const [catalogMeta, setCatalogMeta] = useState<{ source: 'hf' | 'bundled'; updatedAt: string | null }>({
+    source: 'bundled',
+    updatedAt: null,
+  });
 
   // Simulation state
   const [simulation, setSimulation] = useState<HardwareSimulation>({
@@ -84,6 +90,13 @@ export function App() {
     detectHardwareProfile().then((profile) => {
       if (active) syncProfileToState(profile);
     }).catch(error => { if (active) handleHardwareError(error); });
+    fetchEvergreenModels(IN_BROWSER_MODELS).then((res) => {
+      if (!active) return;
+      if (res.source === 'hf') {
+        setCatalogModels(res.models);
+        setCatalogMeta({ source: 'hf', updatedAt: res.updatedAt });
+      }
+    });
     return () => {
       active = false;
     };
@@ -129,16 +142,16 @@ export function App() {
   // Evaluate all models against current hardware / simulation
   const evaluatedModels = useMemo(() => {
     if (!hardware) return [];
-    return IN_BROWSER_MODELS.map((model) => {
+    return catalogModels.map((model) => {
       const evaluation = evaluateModelCompatibility(model, hardware, simulation);
       return { model, evaluation };
     });
-  }, [hardware, simulation]);
+  }, [hardware, simulation, catalogModels]);
 
   // Compute modalities with counts
   const modalitiesWithCounts = useMemo(() => {
     const list: { id: string; label: string; count: number }[] = [
-      { id: 'all', label: 'All Modalities', count: IN_BROWSER_MODELS.length },
+      { id: 'all', label: 'All Modalities', count: catalogModels.length },
     ];
     const mods: ModelModality[] = [
       'LLM / Text',
@@ -149,16 +162,16 @@ export function App() {
       'NLP & Classification',
     ];
     mods.forEach((mod) => {
-      const count = IN_BROWSER_MODELS.filter((m) => m.modality === mod).length;
+      const count = catalogModels.filter((m) => m.modality === mod).length;
       list.push({ id: mod, label: mod, count });
     });
     return list;
-  }, []);
+  }, [catalogModels]);
 
   // Compute unique frameworks
   const frameworks = useMemo(() => {
-    return Array.from(new Set(IN_BROWSER_MODELS.map((m) => m.framework)));
-  }, []);
+    return Array.from(new Set(catalogModels.map((m) => m.framework)));
+  }, [catalogModels]);
 
   // Filter and sort models
   const filteredAndSorted = useMemo(() => {
@@ -319,7 +332,7 @@ export function App() {
             onSortByChange={setSortBy}
             viewMode={viewMode}
             onViewModeChange={setViewMode}
-            totalModels={IN_BROWSER_MODELS.length}
+            totalModels={catalogModels.length}
             filteredCount={filteredAndSorted.length}
             modalities={modalitiesWithCounts}
             frameworks={frameworks}
@@ -400,7 +413,19 @@ export function App() {
       <footer className="border-t border-[#262626] bg-[#000000] py-6 text-xs text-[#707070]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2">
           <p>© {new Date().getFullYear()} browser-llm-fit — zero server telemetry</p>
-          <p>All hardware checks executed client-side in the browser</p>
+          <p>
+            Dataset:{' '}
+            <a
+              href={HF_DATASET_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="text-[#A1A1A1] hover:text-[#EDEDED] underline underline-offset-2"
+            >
+              {HF_DATASET_REPO}
+            </a>{' '}
+            ({catalogModels.length} models
+            {catalogMeta.updatedAt ? `, synced ${catalogMeta.updatedAt.slice(0, 10)}` : ''})
+          </p>
         </div>
       </footer>
 

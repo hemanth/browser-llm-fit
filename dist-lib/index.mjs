@@ -2407,11 +2407,515 @@ var c = [
 			lang: "javascript",
 			code: "// Experimental WebGPU single-step diffusion pipeline\nimport { AutoModelForImageGeneration } from '@huggingface/transformers';"
 		}
+	},
+	{
+		id: "gemma-4-e2b-it",
+		name: "Gemma 4 E2B IT",
+		developer: "Google",
+		family: "Gemma 4",
+		modality: "LLM / Text",
+		framework: "MediaPipe",
+		format: "MediaPipe .task",
+		quantization: "q4",
+		paramCount: "2.3B eff",
+		paramValueMillion: 2300,
+		downloadSizeMB: 1910,
+		minRamGB: 6,
+		recommendedRamGB: 12,
+		minVramGB: 2.5,
+		recommendedVramGB: 4,
+		requiresWebGPU: !0,
+		requiresShaderF16: !1,
+		minStorageBufferMB: 512,
+		contextWindow: 32768,
+		description: "Google Gemma 4 E2B instruction model packaged as a MediaPipe WebGPU .task bundle. Supports <|turn> chat formatting and fast non-thinking responses.",
+		useCases: [
+			"On-device assistant",
+			"Private summarization",
+			"Desktop WebGPU chat"
+		],
+		hfUrl: "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm",
+		demoAvailable: !1,
+		codeSnippet: {
+			framework: "MediaPipe GenAI",
+			lang: "javascript",
+			code: "import { FilesetResolver, LlmInference } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-genai/+esm';\n\nconst genai = await FilesetResolver.forGenAiTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-genai@latest/wasm');\nconst llm = await LlmInference.createFromOptions(genai, {\n  baseOptions: { modelAssetPath: 'https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/main/gemma-4-E2B-it-web.task' },\n  maxTokens: 2048,\n});\nawait llm.generateResponse('<|turn>user\\nHello!<turn|>\\n<|turn>model\\n<|thought>\\n<thought|>', (chunk) => console.log(chunk));"
+		}
+	},
+	{
+		id: "gemma-4-e4b-it",
+		name: "Gemma 4 E4B IT",
+		developer: "Google",
+		family: "Gemma 4",
+		modality: "LLM / Text",
+		framework: "MediaPipe",
+		format: "MediaPipe .task",
+		quantization: "q4",
+		paramCount: "4.5B eff",
+		paramValueMillion: 4500,
+		downloadSizeMB: 3400,
+		minRamGB: 8,
+		recommendedRamGB: 16,
+		minVramGB: 4.5,
+		recommendedVramGB: 8,
+		requiresWebGPU: !0,
+		requiresShaderF16: !1,
+		minStorageBufferMB: 1024,
+		contextWindow: 32768,
+		description: "Larger Gemma 4 E4B instruction model for desktop WebGPU browsers with stronger reasoning and multimodal capacity.",
+		useCases: [
+			"Complex local Q&A",
+			"Document synthesis",
+			"Desktop WebGPU assistant"
+		],
+		hfUrl: "https://huggingface.co/litert-community/gemma-4-E4B-it-litert-lm",
+		demoAvailable: !1,
+		codeSnippet: {
+			framework: "MediaPipe GenAI",
+			lang: "javascript",
+			code: "import { FilesetResolver, LlmInference } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-genai/+esm';\n\nconst genai = await FilesetResolver.forGenAiTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-genai@latest/wasm');\nconst llm = await LlmInference.createFromOptions(genai, {\n  baseOptions: { modelAssetPath: 'https://huggingface.co/litert-community/gemma-4-E4B-it-litert-lm/resolve/main/gemma-4-E4B-it-web.task' },\n  maxTokens: 2048,\n});"
+		}
+	},
+	{
+		id: "lfm2.5-350m",
+		name: "LFM2.5 350M",
+		developer: "Liquid AI",
+		family: "LFM2.5",
+		modality: "LLM / Text",
+		framework: "Transformers.js",
+		format: "ONNX",
+		quantization: "q4f16",
+		paramCount: "350M",
+		paramValueMillion: 350,
+		downloadSizeMB: 243,
+		minRamGB: 1.5,
+		recommendedRamGB: 3,
+		minVramGB: .6,
+		recommendedVramGB: 1.2,
+		requiresWebGPU: !1,
+		requiresShaderF16: !1,
+		minStorageBufferMB: 128,
+		contextWindow: 32768,
+		description: "Hybrid conv + attention model built for mobile and edge tabs. Keeps KV cache tiny (<1 GB RAM) across WebGPU and WASM CPU fallback in 10 languages.",
+		useCases: [
+			"Mobile voice assistants",
+			"On-device summarization",
+			"Multilingual browser chat"
+		],
+		hfUrl: "https://huggingface.co/onnx-community/LFM2.5-350M-ONNX",
+		demoAvailable: !1,
+		codeSnippet: {
+			framework: "Transformers.js v4",
+			lang: "javascript",
+			code: "import { pipeline } from '@huggingface/transformers';\n\nconst generator = await pipeline('text-generation', 'onnx-community/LFM2.5-350M-ONNX', {\n  device: 'webgpu',\n  dtype: 'q4f16',\n});\nconst out = await generator([{ role: 'user', content: 'Explain WebGPU simply.' }], { max_new_tokens: 128 });\nconsole.log(out[0].generated_text.at(-1).content);"
+		}
+	},
+	{
+		id: "lfm2.5-230m",
+		name: "LFM2.5 230M",
+		developer: "Liquid AI",
+		family: "LFM2.5",
+		modality: "LLM / Text",
+		framework: "Transformers.js",
+		format: "ONNX",
+		quantization: "q4",
+		paramCount: "230M",
+		paramValueMillion: 230,
+		downloadSizeMB: 201,
+		minRamGB: 1.2,
+		recommendedRamGB: 2.5,
+		minVramGB: .5,
+		recommendedVramGB: 1,
+		requiresWebGPU: !1,
+		requiresShaderF16: !1,
+		minStorageBufferMB: 128,
+		contextWindow: 32768,
+		description: "Ultra-compact Liquid AI hybrid model tuned for budget phones and WASM CPU execution with minimal memory footprint.",
+		useCases: [
+			"Low-RAM mobile browsers",
+			"Fast text rewrite",
+			"Offline micro-assistants"
+		],
+		hfUrl: "https://huggingface.co/LiquidAI/LFM2.5-230M-ONNX",
+		demoAvailable: !1,
+		codeSnippet: {
+			framework: "Transformers.js v4",
+			lang: "javascript",
+			code: "import { pipeline } from '@huggingface/transformers';\n\nconst generator = await pipeline('text-generation', 'LiquidAI/LFM2.5-230M-ONNX', {\n  device: 'webgpu',\n  dtype: 'q4',\n});"
+		}
+	},
+	{
+		id: "lfm2.5-1.2b-instruct",
+		name: "LFM2.5 1.2B Instruct",
+		developer: "Liquid AI",
+		family: "LFM2.5",
+		modality: "LLM / Text",
+		framework: "Transformers.js",
+		format: "ONNX",
+		quantization: "q4f16",
+		paramCount: "1.2B",
+		paramValueMillion: 1200,
+		downloadSizeMB: 725,
+		minRamGB: 3,
+		recommendedRamGB: 6,
+		minVramGB: 1.4,
+		recommendedVramGB: 2.5,
+		requiresWebGPU: !1,
+		requiresShaderF16: !1,
+		minStorageBufferMB: 256,
+		contextWindow: 32768,
+		description: "Larger LFM2.5 hybrid instruction model delivering strong reasoning and multilingual fluency at fast edge decoding speeds.",
+		useCases: [
+			"Local chat",
+			"Document summarization",
+			"Agent planning"
+		],
+		hfUrl: "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-ONNX",
+		demoAvailable: !1,
+		codeSnippet: {
+			framework: "Transformers.js v4",
+			lang: "javascript",
+			code: "import { pipeline } from '@huggingface/transformers';\n\nconst generator = await pipeline('text-generation', 'LiquidAI/LFM2.5-1.2B-Instruct-ONNX', {\n  device: 'webgpu',\n  dtype: 'q4f16',\n});"
+		}
+	},
+	{
+		id: "bonsai-1.7b-q1",
+		name: "Bonsai 1.7B (1-bit)",
+		developer: "PrismML",
+		family: "Bonsai",
+		modality: "LLM / Text",
+		framework: "Transformers.js",
+		format: "ONNX",
+		quantization: "q1",
+		paramCount: "1.7B",
+		paramValueMillion: 1700,
+		downloadSizeMB: 277,
+		minRamGB: 2,
+		recommendedRamGB: 4,
+		minVramGB: .9,
+		recommendedVramGB: 1.5,
+		requiresWebGPU: !0,
+		requiresShaderF16: !1,
+		minStorageBufferMB: 256,
+		contextWindow: 8192,
+		description: "Apache-2.0 1-bit quantized 1.7B model packed into 277 MB via Transformers.js v4 WebGPU. High world knowledge per MB.",
+		useCases: [
+			"Compact WebGPU chat",
+			"Knowledge Q&A",
+			"Browser extensions"
+		],
+		hfUrl: "https://huggingface.co/onnx-community/Bonsai-1.7B-ONNX",
+		demoAvailable: !1,
+		codeSnippet: {
+			framework: "Transformers.js v4",
+			lang: "javascript",
+			code: "import { pipeline } from '@huggingface/transformers';\n\nconst generator = await pipeline('text-generation', 'onnx-community/Bonsai-1.7B-ONNX', {\n  device: 'webgpu',\n  dtype: 'q1',\n});"
+		}
+	},
+	{
+		id: "qwen3-0.6b",
+		name: "Qwen3 0.6B",
+		developer: "Alibaba Cloud",
+		family: "Qwen 3",
+		modality: "LLM / Text",
+		framework: "Transformers.js",
+		format: "ONNX",
+		quantization: "q4f16",
+		paramCount: "0.6B",
+		paramValueMillion: 600,
+		downloadSizeMB: 543,
+		minRamGB: 2.5,
+		recommendedRamGB: 4,
+		minVramGB: 1.1,
+		recommendedVramGB: 2,
+		requiresWebGPU: !1,
+		requiresShaderF16: !1,
+		minStorageBufferMB: 256,
+		contextWindow: 40960,
+		description: "Apache-2.0 Qwen3 0.6B ONNX model with optional thinking mode and long context support across WebGPU and WASM.",
+		useCases: [
+			"Multilingual Q&A",
+			"Compact reasoning",
+			"Structured drafting"
+		],
+		hfUrl: "https://huggingface.co/onnx-community/Qwen3-0.6B-ONNX",
+		demoAvailable: !1,
+		codeSnippet: {
+			framework: "Transformers.js v4",
+			lang: "javascript",
+			code: "import { pipeline } from '@huggingface/transformers';\n\nconst generator = await pipeline('text-generation', 'onnx-community/Qwen3-0.6B-ONNX', {\n  device: 'webgpu',\n  dtype: 'q4f16',\n});"
+		}
+	},
+	{
+		id: "qwen3.5-0.8b-text",
+		name: "Qwen3.5 0.8B Text",
+		developer: "Alibaba Cloud",
+		family: "Qwen 3.5",
+		modality: "LLM / Text",
+		framework: "Transformers.js",
+		format: "ONNX",
+		quantization: "q4f16",
+		paramCount: "0.8B",
+		paramValueMillion: 800,
+		downloadSizeMB: 448,
+		minRamGB: 2.5,
+		recommendedRamGB: 4,
+		minVramGB: 1,
+		recommendedVramGB: 2,
+		requiresWebGPU: !1,
+		requiresShaderF16: !1,
+		minStorageBufferMB: 256,
+		contextWindow: 262144,
+		description: "Hybrid linear + full attention Qwen3.5 text-only ONNX export engineered for efficient long-context browser inference.",
+		useCases: [
+			"Mobile-capable chat",
+			"Long-context summarization",
+			"Extraction"
+		],
+		hfUrl: "https://huggingface.co/onnx-community/Qwen3.5-0.8B-Text-ONNX",
+		demoAvailable: !1,
+		codeSnippet: {
+			framework: "Transformers.js v4",
+			lang: "javascript",
+			code: "import { pipeline } from '@huggingface/transformers';\n\nconst generator = await pipeline('text-generation', 'onnx-community/Qwen3.5-0.8B-Text-ONNX', {\n  device: 'webgpu',\n  dtype: 'q4f16',\n});"
+		}
+	},
+	{
+		id: "granite-4.0-350m",
+		name: "Granite 4.0 350M",
+		developer: "IBM",
+		family: "Granite 4",
+		modality: "LLM / Text",
+		framework: "Transformers.js",
+		format: "ONNX",
+		quantization: "q4f16",
+		paramCount: "350M",
+		paramValueMillion: 350,
+		downloadSizeMB: 334,
+		minRamGB: 2,
+		recommendedRamGB: 4,
+		minVramGB: .8,
+		recommendedVramGB: 1.5,
+		requiresWebGPU: !1,
+		requiresShaderF16: !1,
+		minStorageBufferMB: 256,
+		contextWindow: 32768,
+		description: "Apache-2.0 IBM nano instruct model trained for summarization, extraction, classification, RAG, and function calling in 12 languages.",
+		useCases: [
+			"Summarization",
+			"RAG & extraction",
+			"Function calling"
+		],
+		hfUrl: "https://huggingface.co/onnx-community/granite-4.0-350m-ONNX-web",
+		demoAvailable: !1,
+		codeSnippet: {
+			framework: "Transformers.js v4",
+			lang: "javascript",
+			code: "import { pipeline } from '@huggingface/transformers';\n\nconst generator = await pipeline('text-generation', 'onnx-community/granite-4.0-350m-ONNX-web', {\n  device: 'webgpu',\n  dtype: 'q4f16',\n});"
+		}
+	},
+	{
+		id: "cactus-needle-3",
+		name: "Cactus Needle 3",
+		developer: "Cactus Compute",
+		family: "Needle",
+		modality: "LLM / Text",
+		framework: "Cactus",
+		format: "CACT",
+		quantization: "q2",
+		paramCount: "45M",
+		paramValueMillion: 45,
+		downloadSizeMB: 34,
+		minRamGB: .5,
+		recommendedRamGB: 1,
+		minVramGB: 0,
+		recommendedVramGB: 0,
+		requiresWebGPU: !1,
+		requiresShaderF16: !1,
+		minStorageBufferMB: 0,
+		contextWindow: 4096,
+		description: "Apache-2.0 34 MB WASM specialist model for grammar-constrained tool calling, structured JSON extraction, and local embeddings (no open-ended chat).",
+		useCases: [
+			"Tool & function calling",
+			"Structured JSON extraction",
+			"Intent routing"
+		],
+		hfUrl: "https://huggingface.co/Cactus-Compute/needle3",
+		demoAvailable: !1,
+		codeSnippet: {
+			framework: "Cactus WASM",
+			lang: "javascript",
+			code: "// Load cactus.js + cactus.wasm from Cactus-Compute/cactus and weights needle3.cact (33.7 MB)\n// See https://github.com/cactus-compute/cactus for WebAssembly agent bindings."
+		}
+	},
+	{
+		id: "tinyasr-zipformer-int4",
+		name: "TinyASR Zipformer INT4",
+		developer: "dkaraush",
+		family: "TinyASR",
+		modality: "Audio / Speech",
+		framework: "Native WASM",
+		format: "WASM",
+		quantization: "int4",
+		paramCount: "70M",
+		paramValueMillion: 70,
+		downloadSizeMB: 34,
+		minRamGB: 1,
+		recommendedRamGB: 2,
+		minVramGB: 0,
+		recommendedVramGB: 0,
+		requiresWebGPU: !1,
+		requiresShaderF16: !1,
+		minStorageBufferMB: 0,
+		description: "865 KB Rust WASM engine + 33.4 MB INT4 streaming Zipformer STT with Silero VAD. Zero ONNX Runtime or Transformers.js dependency.",
+		useCases: [
+			"Live mic transcription",
+			"Browser dictation",
+			"Offline captions"
+		],
+		hfUrl: "https://github.com/dkaraush/tinyasr",
+		demoAvailable: !1,
+		codeSnippet: {
+			framework: "TinyASR WASM",
+			lang: "javascript",
+			code: "import { createTinyAsrClient } from 'https://h3manth.com/ai/_shared/tinyasr/tinyasr-client.mjs';\n\nconst asr = createTinyAsrClient();\nawait asr.init();\nawait asr.startMic({ lang: 'en', onPartial: (open, tail) => console.log(open, tail) });"
+		}
+	},
+	{
+		id: "ninada-24k-tts",
+		name: "Ninada 24 kHz Neural TTS",
+		developer: "Hemanth HM",
+		family: "Ninada",
+		modality: "Audio / Speech",
+		framework: "Transformers.js",
+		format: "ONNX",
+		quantization: "int8",
+		paramCount: "22M",
+		paramValueMillion: 22,
+		downloadSizeMB: 22,
+		minRamGB: 1,
+		recommendedRamGB: 2,
+		minVramGB: 0,
+		recommendedVramGB: 0,
+		requiresWebGPU: !1,
+		requiresShaderF16: !1,
+		minStorageBufferMB: 0,
+		description: "Compact 21.7 MB 24 kHz English and Indic neural speech synthesis ONNX model running client-side via ONNX Runtime Web.",
+		useCases: [
+			"Voice assistants",
+			"Article read-aloud",
+			"Indic & English TTS"
+		],
+		hfUrl: "https://huggingface.co/gnumanth/ninada",
+		demoAvailable: !1,
+		codeSnippet: {
+			framework: "Ninada ONNX",
+			lang: "javascript",
+			code: "import { ninada } from 'https://h3manth.com/ai/ninada/ninada.mjs';\n\nconst synth = await ninada('en', { voice: 'female' });\nconst { wav } = await synth.synthesize('Hello from your browser.');"
+		}
+	},
+	{
+		id: "embeddinggemma-300m",
+		name: "EmbeddingGemma 300M",
+		developer: "Google",
+		family: "Gemma",
+		modality: "Embeddings",
+		framework: "Transformers.js",
+		format: "ONNX",
+		quantization: "q4",
+		paramCount: "300M",
+		paramValueMillion: 300,
+		downloadSizeMB: 195,
+		minRamGB: 1.5,
+		recommendedRamGB: 3,
+		minVramGB: .5,
+		recommendedVramGB: 1,
+		requiresWebGPU: !1,
+		requiresShaderF16: !1,
+		minStorageBufferMB: 128,
+		description: "Multilingual on-device embedding model built on Gemma architecture for semantic search and local browser RAG.",
+		useCases: [
+			"Local semantic search",
+			"Browser RAG",
+			"Clustering"
+		],
+		hfUrl: "https://huggingface.co/onnx-community/embeddinggemma-300m-ONNX",
+		demoAvailable: !1,
+		codeSnippet: {
+			framework: "Transformers.js v4",
+			lang: "javascript",
+			code: "import { pipeline } from '@huggingface/transformers';\n\nconst extractor = await pipeline('feature-extraction', 'onnx-community/embeddinggemma-300m-ONNX', {\n  dtype: 'q4',\n});\nconst vec = await extractor('on-device semantic search');"
+		}
+	},
+	{
+		id: "snowflake-arctic-embed-l-v2",
+		name: "Snowflake Arctic Embed L v2.0",
+		developer: "Snowflake",
+		family: "Arctic Embed",
+		modality: "Embeddings",
+		framework: "Transformers.js",
+		format: "ONNX",
+		quantization: "q8",
+		paramCount: "568M",
+		paramValueMillion: 568,
+		downloadSizeMB: 560,
+		minRamGB: 3,
+		recommendedRamGB: 6,
+		minVramGB: 1.2,
+		recommendedVramGB: 2.5,
+		requiresWebGPU: !1,
+		requiresShaderF16: !1,
+		minStorageBufferMB: 512,
+		description: "High-accuracy multilingual retrieval embedding model supporting long-context hybrid search directly in browser tabs.",
+		useCases: [
+			"Enterprise local RAG",
+			"Cross-lingual retrieval",
+			"Code search"
+		],
+		hfUrl: "https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0",
+		demoAvailable: !1,
+		codeSnippet: {
+			framework: "Transformers.js v4",
+			lang: "javascript",
+			code: "import { pipeline } from '@huggingface/transformers';\n\nconst extractor = await pipeline('feature-extraction', 'Snowflake/snowflake-arctic-embed-l-v2.0', {\n  dtype: 'q8',\n});"
+		}
 	}
-];
+], l = "gnumanth/browser-llm-models", u = `https://huggingface.co/datasets/${l}`, d = `${u}/resolve/main/models.json`;
+function f(e) {
+	if (!e || typeof e != "object") return !1;
+	let t = e;
+	return typeof t.id == "string" && typeof t.name == "string" && typeof t.modality == "string" && typeof t.framework == "string" && typeof t.downloadSizeMB == "number" && typeof t.minRamGB == "number" && typeof t.requiresWebGPU == "boolean" && !!(t.codeSnippet && typeof t.codeSnippet.code == "string");
+}
+async function p(e = c, t = 5e3) {
+	let n = new AbortController(), r = setTimeout(() => n.abort(), t);
+	try {
+		let e = await fetch(d, {
+			signal: n.signal,
+			headers: { Accept: "application/json" }
+		});
+		if (!e.ok) throw Error(`HTTP ${e.status}`);
+		let t = await e.json();
+		if (!Array.isArray(t?.models) || t.models.length === 0) throw Error("Dataset payload missing models array");
+		let r = t.models.filter(f);
+		if (r.length === 0) throw Error("No valid model entries in dataset payload");
+		return {
+			models: r,
+			updatedAt: typeof t.updatedAt == "string" ? t.updatedAt : null,
+			source: "hf"
+		};
+	} catch {
+		return {
+			models: e,
+			updatedAt: null,
+			source: "bundled"
+		};
+	} finally {
+		clearTimeout(r);
+	}
+}
 //#endregion
 //#region src/lib/index.ts
-async function l(e, t) {
+async function m(e, t) {
 	for (let e of [
 		"ram",
 		"vram",
@@ -2461,4 +2965,4 @@ async function l(e, t) {
 	};
 }
 //#endregion
-export { c as IN_BROWSER_MODELS, l as default, o as detectHardware, o as detectHardwareProfile, s as evaluateModelCompatibility };
+export { d as HF_DATASET_JSON_URL, l as HF_DATASET_REPO, u as HF_DATASET_URL, c as IN_BROWSER_MODELS, m as default, o as detectHardware, o as detectHardwareProfile, s as evaluateModelCompatibility, p as fetchEvergreenModels };

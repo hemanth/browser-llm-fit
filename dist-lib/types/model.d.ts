@@ -1,5 +1,5 @@
 export type ModelModality = 'LLM / Text' | 'Embeddings' | 'Audio / Speech' | 'Vision & Multimodal' | 'Image Generation' | 'NLP & Classification';
-export type ModelFramework = 'Transformers.js' | 'WebLLM' | 'Wllama' | 'MediaPipe' | 'TensorFlow.js' | 'Chrome Built-in AI';
+export type ModelFramework = 'Transformers.js' | 'WebLLM' | 'Wllama' | 'MediaPipe' | 'TensorFlow.js' | 'Chrome Built-in AI' | 'Cactus' | 'Native WASM';
 export type CompatibilityTier = 'smooth' | 'moderate' | 'tight' | 'incompatible';
 export interface CompatibilityCheck {
     passed: boolean;
@@ -24,7 +24,7 @@ export interface InBrowserModel {
     family: string;
     modality: ModelModality;
     framework: ModelFramework;
-    format: 'ONNX' | 'WebGPU WGSL / MLC' | 'GGUF' | 'TFJS' | 'Native Chrome';
+    format: 'ONNX' | 'WebGPU WGSL / MLC' | 'GGUF' | 'TFJS' | 'Native Chrome' | 'MediaPipe .task' | 'CACT' | 'WASM';
     quantization: string;
     paramCount: string;
     paramValueMillion: number;

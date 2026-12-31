@@ -1,6 +1,14 @@
 import { detectHardwareProfile } from '../utils/hardwareDetector.js';
 import { evaluateModelCompatibility } from '../utils/compatibilityChecker.js';
 import { IN_BROWSER_MODELS } from '../data/modelsData.js';
+import {
+  HF_DATASET_REPO,
+  HF_DATASET_URL,
+  HF_DATASET_JSON_URL,
+  fetchEvergreenModels,
+  type EvergreenDatasetPayload,
+  type EvergreenFetchResult,
+} from '../data/evergreenDataset.js';
 import type { HardwareProfile, HardwareSimulation } from '../types/hardware.js';
 import type { InBrowserModel, CompatibilityEvaluation } from '../types/model.js';
 
@@ -131,6 +139,17 @@ export {
   detectHardwareProfile as detectHardware,
   evaluateModelCompatibility,
   IN_BROWSER_MODELS,
+  HF_DATASET_REPO,
+  HF_DATASET_URL,
+  HF_DATASET_JSON_URL,
+  fetchEvergreenModels,
 };
 
-export type { HardwareProfile, HardwareSimulation, InBrowserModel, CompatibilityEvaluation };
+export type {
+  HardwareProfile,
+  HardwareSimulation,
+  InBrowserModel,
+  CompatibilityEvaluation,
+  EvergreenDatasetPayload,
+  EvergreenFetchResult,
+};

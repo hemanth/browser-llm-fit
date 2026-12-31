@@ -31,6 +31,12 @@ export const CodeSnippetModal: React.FC<CodeSnippetModalProps> = ({
     ? 'npm install @wllama/wllama'
     : model.framework === 'TensorFlow.js'
     ? 'npm install @tensorflow/tfjs'
+    : model.framework === 'MediaPipe'
+    ? 'npm install @mediapipe/tasks-genai'
+    : model.framework === 'Cactus'
+    ? 'pip install -U cactus-compute  # or load cactus.js + cactus.wasm from Cactus-Compute/cactus'
+    : model.framework === 'Native WASM'
+    ? '// Direct ES module + WASM binary (zero npm runtime dependency)'
     : '// Built-in browser feature (no package install needed)';
 
   return (

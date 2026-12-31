@@ -12,7 +12,9 @@ export type ModelFramework =
   | 'Wllama' 
   | 'MediaPipe' 
   | 'TensorFlow.js' 
-  | 'Chrome Built-in AI';
+  | 'Chrome Built-in AI'
+  | 'Cactus'
+  | 'Native WASM';
 
 export type CompatibilityTier = 
   | 'smooth'      // Runs smoothly with full GPU acceleration
@@ -45,7 +47,7 @@ export interface InBrowserModel {
   family: string;
   modality: ModelModality;
   framework: ModelFramework;
-  format: 'ONNX' | 'WebGPU WGSL / MLC' | 'GGUF' | 'TFJS' | 'Native Chrome';
+  format: 'ONNX' | 'WebGPU WGSL / MLC' | 'GGUF' | 'TFJS' | 'Native Chrome' | 'MediaPipe .task' | 'CACT' | 'WASM';
   quantization: string; // e.g., "q4f16_1", "q4", "q8", "fp16", "fp32", "int8"
   paramCount: string; // e.g., "135M", "1.1B", "3B", "7B"
   paramValueMillion: number; // for numeric sorting

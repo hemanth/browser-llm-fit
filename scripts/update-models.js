@@ -91,6 +91,35 @@ async function update() {
   fs.writeFileSync(syncPath, JSON.stringify(syncReport, null, 2), 'utf8');
   console.log(`✓ Synced registry report to ${syncPath}`);
   console.log(`✓ Total cataloged models in browser-llm-fit: ${syncReport.totalActiveInCatalog}`);
+
+  // Publish refreshed dataset artifacts to Hugging Face when HF_TOKEN is configured
+  const datasetDir = path.resolve(__dirname, '../dataset');
+  const hfToken = process.env.HF_TOKEN;
+  if (hfToken && fs.existsSync(path.join(datasetDir, 'models.json'))) {
+    const files = ['models.json', 'models.jsonl', 'README.md'];
+    const operations = [
+      JSON.stringify({ key: 'header', value: { summary: `Weekly sync (${syncReport.lastCheckedAt.slice(0, 10)})` } }),
+      ...files.map((name) => {
+        const content = fs.readFileSync(path.join(datasetDir, name)).toString('base64');
+        return JSON.stringify({ key: 'file', value: { content, path: name, encoding: 'base64' } });
+      }),
+    ].join('\n');
+    const hfRes = await fetch('https://huggingface.co/api/datasets/gnumanth/browser-llm-models/commit/main', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${hfToken}`,
+        'Content-Type': 'application/x-ndjson',
+      },
+      body: operations,
+    });
+    if (!hfRes.ok) {
+      const errText = await hfRes.text();
+      throw new Error(`HF dataset commit failed (${hfRes.status}): ${errText}`);
+    }
+    console.log('✓ Published updated dataset to https://huggingface.co/datasets/gnumanth/browser-llm-models');
+  } else if (!hfToken) {
+    console.log('ℹ HF_TOKEN not set; skipped Hugging Face dataset upload.');
+  }
 }
 
 update().catch(err => {
